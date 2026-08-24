@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dina GPA Calculator</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        background: #0b0f14;
+        color: #f5f7fa;
+        min-height: 100vh;
+        padding: 25px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 850px;
+        margin: auto;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .logo {
+        width: 70px;
+        height: 70px;
+        margin: 0 auto 15px;
+        border-radius: 22px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #8b5cf6, #ec4899);
+        box-shadow: 0 10px 35px rgba(139, 92, 246, 0.25);
+      }
+
+      .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      h1 {
+        font-size: 32px;
+        margin-bottom: 8px;
+      }
+
+      .subtitle {
+        color: #9ca3af;
+        font-size: 15px;
+      }
+
+      .card {
+        background: #111720;
+        border: 1px solid #202938;
+        border-radius: 20px;
+        padding: 22px;
+        margin-bottom: 18px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+      }
+
+      .card h2 {
+        font-size: 19px;
+        margin-bottom: 18px;
+      }
+
+      label {
+        display: block;
+        color: #cbd5e1;
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        background: #0b1017;
+        color: #fff;
+        border: 1px solid #293445;
+        border-radius: 12px;
+        padding: 13px;
+        font-size: 15px;
+        outline: none;
+        transition: 0.2s;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: #8b5cf6;
+        box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+      }
+
+      .semester {
+        background: #0d131c;
+        border: 1px solid #222d3d;
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 14px;
+      }
+
+      .semester-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+
+      .semester-title h3 {
+        font-size: 16px;
+      }
+
+      .year-badge {
+        background: rgba(139, 92, 246, 0.12);
+        color: #b99cff;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+
+      .buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      button {
+        border: none;
+        cursor: pointer;
+        border-radius: 13px;
+        padding: 14px 20px;
+        font-size: 15px;
+        font-weight: 700;
+        transition: 0.2s;
+      }
+
+      .calculate {
+        flex: 1;
+        background: linear-gradient(135deg, #8b5cf6, #ec4899);
+        color: white;
+        box-shadow: 0 10px 25px rgba(139, 92, 246, 0.2);
+      }
+
+      .calculate:hover {
+        transform: translateY(-2px);
+      }
+
+      .reset {
+        background: #202936;
+        color: #dbe4ef;
+      }
+
+      .result {
+        display: none;
+        text-align: center;
+        padding: 30px 20px;
+        border-radius: 20px;
+        background: linear-gradient(145deg, #121927, #0d131d);
+        border: 1px solid #29364a;
+        margin-top: 20px;
+      }
+
+      .result.show {
+        display: block;
+        animation: showResult 0.4s ease;
+      }
+
+      @keyframes showResult {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .gpa-number {
+        font-size: 58px;
+        font-weight: 800;
+        background: linear-gradient(135deg, #a78bfa, #f472b6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin: 10px 0;
+      }
+
+      .grade {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+
+      .message {
+        color: #aeb8c7;
+        line-height: 1.8;
+        font-size: 15px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 22px;
+      }
+
+      .stat {
+        background: #0b1017;
+        border: 1px solid #202b3a;
+        border-radius: 13px;
+        padding: 13px;
+      }
+
+      .stat span {
+        display: block;
+        color: #8e9aac;
+        font-size: 12px;
+        margin-bottom: 5px;
+      }
+
+      .stat strong {
+        font-size: 17px;
+      }
+
+      .again {
+        width: 100%;
+        margin-top: 18px;
+        background: #202936;
+        color: #fff;
+        border: 1px solid #354258;
+      }
+
+      .again:hover {
+        background: #293447;
+        transform: translateY(-2px);
+      }
+
+      .saved-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+
+      .saved-title h2 {
+        margin-bottom: 0;
+      }
+
+      .saved-count {
+        background: rgba(139, 92, 246, 0.12);
+        color: #b99cff;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 12px;
+      }
+
+      .saved-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .saved-item {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr 1fr;
+        gap: 10px;
+        align-items: center;
+        background: #0d131c;
+        border: 1px solid #222d3d;
+        border-radius: 14px;
+        padding: 14px;
+      }
+
+      .saved-item strong {
+        display: block;
+        font-size: 15px;
+        margin-bottom: 4px;
+      }
+
+      .saved-item span {
+        color: #8e9aac;
+        font-size: 12px;
+      }
+
+      .saved-gpa {
+        color: #c4b5fd;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .saved-grade {
+        text-align: center;
+        font-weight: 700;
+        color: #f9a8d4;
+      }
+
+      .empty {
+        text-align: center;
+        color: #64748b;
+        padding: 20px 10px;
+        font-size: 14px;
+      }
+
+      .clear-history {
+        width: 100%;
+        margin-top: 15px;
+        background: transparent;
+        color: #94a3b8;
+        border: 1px solid #2a3545;
+      }
+
+      .clear-history:hover {
+        background: #171e29;
+        color: #fff;
+      }
+
+      footer {
+        text-align: center;
+        color: #64748b;
+        font-size: 12px;
+        margin-top: 25px;
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: 15px;
+        }
+
+        h1 {
+          font-size: 27px;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .buttons {
+          flex-direction: column;
+        }
+
+        .gpa-number {
+          font-size: 50px;
+        }
+
+        .saved-item {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .saved-item > div:first-child {
+          grid-column: 1 / -1;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <div class="logo">
+          <img src="Dina.jpg" alt="دينا" />
+        </div>
+
+        <h1>Dina GPA Calculator</h1>
+        <p class="subtitle">اتعمل مخصوص عشان دينا بس ❤️</p>
+      </header>
+
+      <div class="card">
+        <h2>📚 بيانات الدراسة</h2>
+
+        <div>
+          <label>إنتي في سنة كام؟</label>
+          <select id="years">
+            <option value="1">سنة أولى</option>
+            <option value="2">سنتين</option>
+            <option value="3">3 سنين</option>
+            <option value="4" selected>4 سنين</option>
+            <option value="5">5 سنين</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📝 دخلي درجات الترمات</h2>
+
+        <div id="semesterContainer"></div>
+
+        <div class="buttons">
+          <button class="calculate" onclick="calculateGPA()">
+            احسبي الـ GPA بتاعك ✨
+          </button>
+
+          <button class="reset" onclick="resetCalculator()">امسحي كله</button>
+        </div>
+      </div>
+
+      <div class="result" id="result">
+        <div>الـ GPA التراكمي بتاعك طلع</div>
+
+        <div class="gpa-number" id="gpaResult">0.00</div>
+
+        <div class="grade" id="gradeResult"></div>
+
+        <p class="message" id="messageResult"></p>
+
+        <div class="stats">
+          <div class="stat">
+            <span>إجمالي الساعات</span>
+            <strong id="totalHours">0</strong>
+          </div>
+
+          <div class="stat">
+            <span>عدد الترمات</span>
+            <strong id="totalSemesters">0</strong>
+          </div>
+        </div>
+
+        <button class="again" onclick="calculateAnother()">
+          GPA غير دا؟ 
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="saved-title">
+          <h2>📋 درجاتك المحفوظة</h2>
+          <span class="saved-count" id="savedCount">0 ترم</span>
+        </div>
+
+        <div class="saved-list" id="savedList">
+          <div class="empty">لسه مفيش درجات محفوظة ❤️</div>
+        </div>
+
+        <button class="clear-history" onclick="clearHistory()">
+          امسحي سجل الدرجات
+        </button>
+      </div>
+
+      <footer>Made For Dina</footer>
+    </div>
+
+    <script>
+      const years = document.getElementById("years");
+      const semesterContainer = document.getElementById("semesterContainer");
+
+      years.addEventListener("change", generateSemesters);
+
+      function generateSemesters() {
+        const numberOfYears = Number(years.value);
+        const semesters = 2;
+
+        semesterContainer.innerHTML = "";
+
+        let counter = 1;
+
+        for (let year = 1; year <= numberOfYears; year++) {
+          for (let semester = 1; semester <= semesters; semester++) {
+            const div = document.createElement("div");
+
+            div.className = "semester";
+
+            div.innerHTML = `
+              <div class="semester-title">
+                <h3>الترم ${counter}</h3>
+                <span class="year-badge">السنة ${year}</span>
+              </div>
+
+              <div class="form-row">
+
+                <div>
+                  <label>دخلي عدد الساعات</label>
+                  <input
+                    type="number"
+                    class="hours"
+                    min="1"
+                    step="0.5"
+                    placeholder="مثلاً: 16"
+                  >
+                </div>
+
+                <div>
+                  <label>دخلي GPA الترم</label>
+                  <input
+                    type="number"
+                    class="semesterGPA"
+                    min="0"
+                    max="4"
+                    step="0.01"
+                    placeholder="مثلاً: 3.14"
+                  >
+                </div>
+
+              </div>
+            `;
+
+            semesterContainer.appendChild(div);
+
+            counter++;
+          }
+        }
+
+        loadSavedData();
+      }
+
+      function saveData() {
+        const hoursInputs = document.querySelectorAll(".hours");
+        const gpaInputs = document.querySelectorAll(".semesterGPA");
+
+        const data = {
+          years: years.value,
+          semesters: [],
+        };
+
+        for (let i = 0; i < hoursInputs.length; i++) {
+          data.semesters.push({
+            hours: hoursInputs[i].value,
+            gpa: gpaInputs[i].value,
+          });
+        }
+
+        localStorage.setItem("dinaGPAData", JSON.stringify(data));
+      }
+
+      function loadSavedData() {
+        const savedData = localStorage.getItem("dinaGPAData");
+
+        if (!savedData) {
+          return;
+        }
+
+        try {
+          const data = JSON.parse(savedData);
+
+          if (data.years === years.value) {
+            const hoursInputs = document.querySelectorAll(".hours");
+            const gpaInputs = document.querySelectorAll(".semesterGPA");
+
+            data.semesters.forEach((semester, index) => {
+              if (hoursInputs[index] && gpaInputs[index]) {
+                hoursInputs[index].value = semester.hours;
+                gpaInputs[index].value = semester.gpa;
+              }
+            });
+          }
+        } catch (error) {
+          localStorage.removeItem("dinaGPAData");
+        }
+      }
+
+      function getGrade(gpa) {
+        if (gpa >= 3.7) {
+          return {
+            title: "🏆 امتياز",
+            message: "عاش يا دينا ولعي الدنيا يعم 🔥❤️",
+          };
+        }
+
+        if (gpa >= 3.0) {
+          return {
+            title: "🌟 جيد جدًا",
+            message: "ولع الدنيا يعم بس هجيب أكتر منك 😉🔥",
+          };
+        }
+
+        if (gpa >= 2.0) {
+          return {
+            title: "✨ جيد",
+            message: "حلو يا دينا بس شدّي حيلك شوية ❤️🔥",
+          };
+        }
+
+        if (gpa >= 1.0) {
+          return {
+            title: "📚 مقبول",
+            message: "لسه هنولعها، شدّي حيلك بس ❤️",
+          };
+        }
+
+        return {
+          title: "⚠️ محتاجة تشدي حيلك",
+          message: "يلا نركز شوية ونولعها المرة الجاية ❤️🔥",
+        };
+      }
+
+      function getGPAValues() {
+        const hoursInputs = document.querySelectorAll(".hours");
+        const gpaInputs = document.querySelectorAll(".semesterGPA");
+
+        let totalHours = 0;
+        let totalPoints = 0;
+        let valid = true;
+
+        for (let i = 0; i < hoursInputs.length; i++) {
+          const hours = Number(hoursInputs[i].value);
+          const gpa = Number(gpaInputs[i].value);
+
+          if (!hours || !gpaInputs[i].value || gpa < 0 || gpa > 4) {
+            valid = false;
+            break;
+          }
+
+          totalHours += hours;
+          totalPoints += hours * gpa;
+        }
+
+        return {
+          hoursInputs,
+          gpaInputs,
+          totalHours,
+          totalPoints,
+          valid,
+        };
+      }
+
+      function calculateGPA() {
+        const data = getGPAValues();
+
+        if (!data.valid || data.totalHours === 0) {
+          alert("دخلي البيانات صح يا دينا، متفضحيناش 😂❤️");
+          return;
+        }
+
+        saveData();
+        saveHistory();
+
+        const cumulativeGPA = data.totalPoints / data.totalHours;
+
+        document.getElementById("gpaResult").textContent =
+          cumulativeGPA.toFixed(2);
+
+        document.getElementById("totalHours").textContent = data.totalHours;
+
+        document.getElementById("totalSemesters").textContent =
+          data.hoursInputs.length;
+
+        const grade = getGrade(cumulativeGPA);
+
+        document.getElementById("gradeResult").textContent = grade.title;
+
+        document.getElementById("messageResult").textContent = grade.message;
+
+        document.getElementById("result").classList.add("show");
+
+        renderHistory();
+
+        document.getElementById("result").scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }
+
+      function saveHistory() {
+        const hoursInputs = document.querySelectorAll(".hours");
+        const gpaInputs = document.querySelectorAll(".semesterGPA");
+
+        const history = [];
+
+        for (let i = 0; i < hoursInputs.length; i++) {
+          const hours = Number(hoursInputs[i].value);
+          const gpa = Number(gpaInputs[i].value);
+
+          if (hours && gpaInputs[i].value !== "") {
+            const grade = getGrade(gpa);
+
+            history.push({
+              semester: i + 1,
+              hours: hours,
+              gpa: gpa,
+              grade: grade.title,
+            });
+          }
+        }
+
+        localStorage.setItem("dinaGPAHistory", JSON.stringify(history));
+      }
+
+      function renderHistory() {
+        const savedList = document.getElementById("savedList");
+        const savedCount = document.getElementById("savedCount");
+
+        const savedData = localStorage.getItem("dinaGPAHistory");
+
+        if (!savedData) {
+          savedList.innerHTML = `
+            <div class="empty">
+              لسه مفيش درجات محفوظة ❤️
+            </div>
+          `;
+
+          savedCount.textContent = "0 ترم";
+          return;
+        }
+
+        let history;
+
+        try {
+          history = JSON.parse(savedData);
+        } catch (error) {
+          history = [];
+        }
+
+        if (!history.length) {
+          savedList.innerHTML = `
+            <div class="empty">
+              لسه مفيش درجات محفوظة ❤️
+            </div>
+          `;
+
+          savedCount.textContent = "0 ترم";
+          return;
+        }
+
+        savedCount.textContent =
+          history.length + (history.length === 1 ? " ترم" : " ترامات");
+
+        savedList.innerHTML = "";
+
+        history.forEach((item) => {
+          const div = document.createElement("div");
+
+          div.className = "saved-item";
+
+          div.innerHTML = `
+            <div>
+              <strong>الترم ${item.semester}</strong>
+              <span>${item.hours} ساعة معتمدة</span>
+            </div>
+
+            <div class="saved-gpa">
+              GPA: ${item.gpa.toFixed(2)}
+            </div>
+
+            <div class="saved-grade">
+              ${item.grade}
+            </div>
+          `;
+
+          savedList.appendChild(div);
+        });
+      }
+
+      function calculateAnother() {
+        document.getElementById("result").classList.remove("show");
+
+        document.getElementById("semesterContainer").scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+
+      function resetCalculator() {
+        document.querySelectorAll(".hours").forEach((input) => {
+          input.value = "";
+        });
+
+        document.querySelectorAll(".semesterGPA").forEach((input) => {
+          input.value = "";
+        });
+
+        localStorage.removeItem("dinaGPAData");
+        localStorage.removeItem("dinaGPAHistory");
+
+        document.getElementById("result").classList.remove("show");
+
+        renderHistory();
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      }
+
+      function clearHistory() {
+        localStorage.removeItem("dinaGPAHistory");
+
+        renderHistory();
+      }
+
+      document.addEventListener("input", function (event) {
+        if (
+          event.target.classList.contains("hours") ||
+          event.target.classList.contains("semesterGPA")
+        ) {
+          saveData();
+        }
+      });
+
+      generateSemesters();
+      renderHistory();
+    </script>
+  </body>
+</html>
